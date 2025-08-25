@@ -1,0 +1,2772 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0039)file:///D:/HS8/HS-editor%20(1)/HS6.html -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>HS 6 Voice Editor</title>
+<script src="./HS 6 Voice Editor_files/jquery-2.1.4.js"></script>
+<script src="./HS 6 Voice Editor_files/jsrender.js"></script>
+<script src="./HS 6 Voice Editor_files/webmidi.js"></script>
+<script src="./HS 6 Voice Editor_files/FileSaver.js"></script>
+<script src="./HS 6 Voice Editor_files/hs6.js"></script>
+<script src="./HS 6 Voice Editor_files/d3.js"></script>
+<script src="./HS 6 Voice Editor_files/SpryTabbedPanels.js" type="text/javascript"></script>
+<script src="./HS 6 Voice Editor_files/SpryCollapsiblePanel.js" type="text/javascript"></script>
+
+<link rel="stylesheet" type="text/css" href="./HS 6 Voice Editor_files/hs6.css">
+<link rel="stylesheet" type="text/css" href="./HS 6 Voice Editor_files/fancy.css">
+<link rel="stylesheet" type="text/css" href="./HS 6 Voice Editor_files/synth-slider.css">
+<link rel="stylesheet" type="text/css" href="./HS 6 Voice Editor_files/mixer-slider.css">
+<link rel="stylesheet" type="text/css" href="./HS 6 Voice Editor_files/var-slider.css">
+<link rel="stylesheet" type="text/css" href="./HS 6 Voice Editor_files/audio-slider.css">
+<link href="./HS 6 Voice Editor_files/SpryTabbedPanels.css" rel="stylesheet" type="text/css">
+<link href="./HS 6 Voice Editor_files/SpryCollapsiblePanel.css" rel="stylesheet" type="text/css">
+
+</head>
+<body>
+<!--    <div class="toggle-button">
+    <label>
+
+    <input type="checkbox" />
+    <span class="handle"></span>
+    <span class="led1"></span>
+    </label>
+    </div>
+-->
+<div id="connections" class="container">
+<table>
+  <tbody><tr>
+    <td><h1>Yamaha Electone HS 6 Editor</h1></td>
+    <td>&nbsp;</td>
+    <td>
+    <div id="midiPortsContainer">
+	<table>
+    	<tbody><tr>
+      		<td>Midi IN<br><br>
+            	<select id="inputportselector">
+      				<option value="-" selected="selected">---</option>
+          		<option value="input-0">USB2.0-MIDI</option><option value="input-1">loopMIDI Port</option></select>
+			</td>
+      		<td>&nbsp;
+				
+            </td>
+      		<td>Midi OUT<br><br>
+                <select id="outputportselector">
+                  <option value="-" selected="selected">---</option>
+                <option value="output-0">CoolSoft MIDIMapper</option><option value="output-2">VirtualMIDISynth #1</option><option value="output-4">MIDIOUT2 (USB2.0-MIDI)</option><option value="output-5">loopMIDI Port</option></select>
+
+            </td>
+      		<td>&nbsp;</td>
+      		<td>
+				<textarea id="incomming"></textarea>
+            </td>
+            <td>&nbsp;</td>
+      		<td>
+				<textarea id="rawin"></textarea>
+            </td>
+            <td>&nbsp;</td>
+      		<td>
+				<textarea id="rawout"></textarea>
+            </td>
+            <td>&nbsp;</td>
+			<td>
+            	<div id="midiinputs" style="display:none"><div id="inputinput-0">USB2.0-MIDI</div><div id="inputinput-1">loopMIDI Port</div></div>
+				<div id="midioutputs" style="display:none"><div id="outputoutput-0">CoolSoft MIDIMapper</div><div id="outputoutput-2">VirtualMIDISynth #1</div><div id="outputoutput-4">MIDIOUT2 (USB2.0-MIDI)</div><div id="outputoutput-5">loopMIDI Port</div></div>
+			</td>
+            <td>
+            	<input id="editregistration" type="button" value="Registrations edit">
+            	<input id="editvoice" type="button" value="Voices edit">
+            </td>
+    	</tr>
+	</tbody></table>
+
+</div>
+</td>
+  </tr>
+</tbody></table>
+</div>
+<div id="main" class="container">
+
+<input id="gtP_Bass" type="button" class="f-input" value="Get Pedal Bass voice">
+<!--<input id="gtL_Combi" type="button" value="Get Lower Combi voice" />  take out   -->
+<input id="gtU_Combi" type="button" value="Get Upper Combi voice">
+<input id="gtARP_Voice" type="button" value="Get Arpeggiator voice">
+<input id="gtUL_Perc" type="button" value="Get Upper/Lower Percusion voice">
+<input id="gtL_Orch" type="button" value="Get Lower Orchestral voice">
+<input id="gtU_Orch" type="button" value="Get Upper Orchestral voice">
+<input id="gtUL_Lead" type="button" value="Get Upper/Lower Lead voice">
+<!--<input id="gtcurPanelreg" type="button" value="Set current Panel registration (not working atm)" />-->
+
+</div>
+<div id="registrationset" class="container">
+<table>
+  <tbody><tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td colspan="3"><input id="gtPanelreg" type="button" value="Get Panel registrations"></td>
+    <td>&nbsp;</td>
+    <td colspan="3"><input id="savePanelreg" type="button" value="Save Panel registrations"></td>
+    <td colspan="5"><input id="loadPanelreg" type="file"></td>
+    <td colspan="20" rowspan="2">
+		<div id="TabbedPanels1" class="TabbedPanels">
+		  <ul class="TabbedPanelsTabGroup">
+		    <li class="TabbedPanelsTab TabbedPanelsTabSelected" tabindex="0">REGIST<br>MENU</li>
+		    <li class="TabbedPanelsTab" tabindex="0">RHYTHM<br>MENU</li>
+		    <li class="TabbedPanelsTab" tabindex="0">VOICE<br>MENU 1</li>
+		    <li class="TabbedPanelsTab" tabindex="0">VOICE<br>MENU 2</li>
+		    <li class="TabbedPanelsTab" tabindex="0">VOICE<br>MENU 3</li>
+		    <li class="TabbedPanelsTab" tabindex="0">USER/PRE.<br>VOICE</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 1</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 2</li>            
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 3</li> 
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 4</li> 
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 5</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 6</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 7</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 8</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 9</li>
+		    <li class="TabbedPanelsTab" tabindex="0">EXTRA<br>VOICE 10</li>
+	      </ul>
+		  <div class="TabbedPanelsContentGroup">
+		    <div class="TabbedPanelsContent TabbedPanelsContentVisible" id="tab1" style="display: block;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmrg1">1</td>
+                    <td id="mmrg2">2</td>
+                    <td id="mmrg3">3</td>
+                    <td id="mmrg4">4</td>
+                    <td id="mmrg5">5</td>
+                    <td id="mmrg6">6</td>
+                    <td id="mmrg7">7</td>
+                    <td id="mmrg8">8</td>
+                    <td id="mmrg9">9</td>
+                    <td id="mmrg10">10</td>
+                    <td id="mmrg11">11</td>
+                    <td id="mmrg12">12</td>
+                    <td id="mmrg13">13</td>
+                    <td id="mmrg14">14</td>
+                    <td id="mmrg15">15</td>
+                    <td id="mmrg16">16</td>
+                    <td id="mmrg17">17</td>
+                    <td id="mmrg18">18</td>
+                    <td id="mmrg19">19</td>
+                    <td id="mmrgv">VARI-<br>ATION</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab2" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmr2">MARCH</td>
+                    <td id="mmr4">POLCA/<br>COUNTRY</td>
+                    <td id="mmr6">TANGO</td>
+                    <td id="mmr8">WALTZ</td>
+                    <td id="mmr10">SWING</td>
+                    <td id="mmr12">BALLAD</td>
+                    <td id="mmr14">BOSSA-<br>NOVA</td>
+                    <td id="mmr16">SAMBA</td>
+                    <td id="mmr18">LATIN</td>
+                    <td id="mmr20">SALSA</td>
+                    <td id="mmr22">SLOW<br>ROCK</td>
+                    <td id="mmr24">8 BEAT<br>1</td>
+                    <td id="mmr26">8 BEAT<br>2</td>
+                    <td id="mmr28">REGGAE</td>
+                    <td id="mmr30">BOUNCE</td>
+                    <td id="mmr32">DISCO</td>
+                    <td id="mmr34">16 BEAT<br>1</td>
+                    <td id="mmr36">16 BEAT<br>2</td>
+                    <td id="mmr1">VARIA-<br>TION</td>
+                    <td id="mmr0">ORIGINAL<br>PATTERN</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab3" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv1">COMBI<br>1</td>
+                    <td id="mmv2">COMBI<br>2</td>
+                    <td id="mmv3">COMBI<br>3</td>
+                    <td id="mmv4">PIPE<br>ORGAN 1</td>
+                    <td id="mmv5">PIPE<br>ORGAN 2</td>
+                    <td id="mmv6">PIPE<br>ORGAN 3</td>
+                    <td id="mmv7">STRINGS<br>1</td>
+                    <td id="mmv8">STRINGS<br>2</td>
+                    <td id="mmv9">STRINGS<br>3</td>
+                    <td id="mmv10">BRASS<br>1</td>
+                    <td id="mmv11">BRASS<br>2</td>
+                    <td id="mmv12">WOOD</td>
+                    <td id="mmv13">ACCOR<br>DION</td>
+                    <td id="mmv14">SYNTH<br>STRING</td>
+                    <td id="mmv15">SYNTH<br>BRASS</td>
+                    <td id="mmv16">COSMIC<br>1</td>
+                    <td id="mmv17">COSMIC<br>2</td>
+                    <td id="mmv18">COSMIC<br>3</td>
+                    <td id="mmv19">VOCAL<br>1</td>
+                    <td id="mmv20">VOCAL<br>2</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab4" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv21">PIANO</td>
+                    <td id="mmv22">ELEC.<br>PIANO 1</td>
+                    <td id="mmv23">ELEC.<br>PIANO 2</td>
+                    <td id="mmv24">HARPSI<br>CHORD</td>
+                    <td id="mmv25">HARP</td>
+                    <td id="mmv26">ACOUST.<br>GUITAR</td>
+                    <td id="mmv27">ELEC.<br>GUITAR</td>
+                    <td id="mmv28">JAZZ<br>GUITAR</td>
+                    <td id="mmv29">STEEL<br>GUITAR</td>
+                    <td id="mmv30">DISTOR.<br>GUITAR</td>
+                    <td id="mmv31">VIBRA-<br>PHONE</td>
+                    <td id="mmv32">MARIMBA</td>
+                    <td id="mmv33">CELESTA</td>
+                    <td id="mmv34">BANJO</td>
+                    <td id="mmv35">KOTO</td>
+                    <td id="mmv36">STEEL<br>DRUM</td>
+                    <td id="mmv37">TIMPANI</td>
+                    <td id="mmv38">CLAVI</td>
+                    <td id="mmv39">CHIME</td>
+                    <td id="mmv40">WAVE</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab5" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv41">VIOLIN</td>
+                    <td id="mmv42">CELLO</td>
+                    <td id="mmv43">HORN</td>
+                    <td id="mmv44">FLÜGEL<br>HORN</td>
+                    <td id="mmv45">PICCOLO</td>
+                    <td id="mmv46">CLARINET</td>
+                    <td id="mmv47">SAXO-<br>PHONE</td>
+                    <td id="mmv48">BAS-<br>SOON</td>
+                    <td id="mmv49">PAN<br>FLUTE</td>
+                    <td id="mmv50">RECOR-<br>DER</td>
+                    <td id="mmv51">HARMO-<br>NICA</td>
+                    <td id="mmv52">WHISTLE</td>
+                    <td id="mmv53">SYNTH<br>LEAD</td>
+                    <td id="mmv54">COMBI.<br>BASS 1</td>
+                    <td id="mmv55">COMBI.<br>BASS 2</td>
+                    <td id="mmv56">ELEC.<br>BASS 1</td>
+                    <td id="mmv57">ELEC.<br>BASS 2</td>
+                    <td id="mmv58">SYNTH<br>BASS 1</td>
+                    <td id="mmv59">SYNTH<br>BASS 2</td>
+                    <td id="mmv0">ORICHINAL<br>VOICE</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab6" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                  	<td colspan="4">
+                        <table>
+                            <tbody><tr>
+                                <td colspan="4">------------------ USER VOICES ------------------</td>
+                            </tr>
+                            <tr>
+                                <td id="mmv60">USER<br>1</td>
+                                <td id="mmv61">USER<br>2</td>
+                                <td id="mmv62">USER<br>3</td>
+                                <td id="mmv63">USER<br>4</td>
+                            </tr>
+                        </tbody></table>
+                    </td>    
+                    <td>&nbsp;</td>
+                  	<td colspan="3">
+                        <table>
+                            <tbody><tr>
+                                <td colspan="34">--------- FACTORY REG 1 ---------</td>
+                            </tr>
+                            <tr>
+                                <td id="mmv64">ORCHES.<br>UPPER</td>
+                                <td id="mmv65">ORCHES.<br>LOWER</td>
+                                <td id="mmv66">BASS</td>
+                            </tr>
+                        </tbody></table>
+                    </td>    
+                  	<td colspan="3">
+                        <table>
+                            <tbody><tr>
+                                <td colspan="34">--------- FACTORY REG 2 ---------</td>
+                            </tr>
+                            <tr>
+                                <td id="mmv67">ORCHES.<br>UPPER</td>
+                                <td id="mmv68">ORCHES.<br>LOWER</td>
+                                <td id="mmv69">BASS</td>
+                            </tr>
+                        </tbody></table>
+                    </td>    
+                  	<td colspan="3">
+                        <table>
+                            <tbody><tr>
+                                <td colspan="34">--------- FACTORY REG 3 ---------</td>
+                            </tr>
+                            <tr>
+                                <td id="mmv70">ORCHES.<br>UPPER</td>
+                                <td id="mmv71">ORCHES.<br>LOWER</td>
+                                <td id="mmv72">BASS</td>
+                            </tr>
+                        </tbody></table>
+                    </td>    
+                  	<td colspan="3">
+                        <table>
+                            <tbody><tr>
+                                <td colspan="34">--------- FACTORY REG 4 ---------</td>
+                            </tr>
+                            <tr>
+                                <td id="mmv73">ORCHES.<br>UPPER</td>
+                                <td id="mmv74">ORCHEST.<br>LOWER</td>
+                                <td id="mmv75">BASS</td>
+                            </tr>
+                        </tbody></table>
+                    </td>    
+                  	<td colspan="3">
+                        <table>
+                            <tbody><tr>
+                                <td colspan="34">--------- FACTORY REG 5 ---------</td>
+                            </tr>
+                            <tr>
+                                <td id="mmv76">ORCHES.<br>UPPER</td>
+                                <td id="mmv77">ORCHES.<br>LOWER</td>
+                                <td id="mmv78">BASS</td>
+                            </tr>
+                        </tbody></table>
+                    </td>    
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab7" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv64">EXTRA<br>1</td>
+                    <td id="mmv65">EXTRA<br>2</td>
+                    <td id="mmv66">EXTRA<br>3</td>
+                    <td id="mmv67">EXTRA<br>4</td>
+                    <td id="mmv68">EXTRA<br>5</td>
+                    <td id="mmv69">EXTRA<br>6</td>
+                    <td id="mmv70">EXTRA<br>7</td>
+                    <td id="mmv71">EXTRA<br>8</td>
+                    <td id="mmv72">EXTRA<br>9</td>
+                    <td id="mmv73">EXTRA<br>10</td>
+                    <td id="mmv74">EXTRA<br>11</td>
+                    <td id="mmv75">EXTRA<br>12</td>
+                    <td id="mmv76">EXTRA<br>13</td>
+                    <td id="mmv77">EXTRA<br>14</td>
+                    <td id="mmv78">EXTRA<br>15</td>
+                    <td id="mmv79">EXTRA<br>16</td>
+                    <td id="mmv80">EXTRA<br>17</td>
+                    <td id="mmv81">EXTRA<br>18</td>
+                    <td id="mmv82">EXTRA<br>19</td>
+                    <td id="mmv83">EXTRA<br>20</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab8" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv84">EXTRA<br>21</td>
+                    <td id="mmv85">EXTRA<br>22</td>
+                    <td id="mmv86">EXTRA<br>23</td>
+                    <td id="mmv87">EXTRA<br>24</td>
+                    <td id="mmv88">EXTRA<br>25</td>
+                    <td id="mmv89">EXTRA<br>26</td>
+                    <td id="mmv90">EXTRA<br>27</td>
+                    <td id="mmv91">EXTRA<br>28</td>
+                    <td id="mmv92">EXTRA<br>29</td>
+                    <td id="mmv93">EXTRA<br>30</td>
+                    <td id="mmv94">EXTRA<br>31</td>
+                    <td id="mmv95">EXTRA<br>32</td>
+                    <td id="mmv96">EXTRA<br>33</td>
+                    <td id="mmv97">EXTRA<br>34</td>
+                    <td id="mmv98">EXTRA<br>35</td>
+                    <td id="mmv99">EXTRA<br>36</td>
+                    <td id="mmv100">EXTRA<br>37</td>
+                    <td id="mmv101">EXTRA<br>38</td>
+                    <td id="mmv102">EXTRA<br>39</td>
+                    <td id="mmv103">EXTRA<br>40</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab9" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv104">EXTRA<br>41</td>
+                    <td id="mmv105">EXTRA<br>42</td>
+                    <td id="mmv106">EXTRA<br>43</td>
+                    <td id="mmv107">EXTRA<br>44</td>
+                    <td id="mmv108">EXTRA<br>45</td>
+                    <td id="mmv109">EXTRA<br>46</td>
+                    <td id="mmv110">EXTRA<br>47</td>
+                    <td id="mmv111">EXTRA<br>48</td>
+                    <td id="mmv112">EXTRA<br>49</td>
+                    <td id="mmv113">EXTRA<br>50</td>
+                    <td id="mmv114">EXTRA<br>51</td>
+                    <td id="mmv115">EXTRA<br>52</td>
+                    <td id="mmv116">EXTRA<br>53</td>
+                    <td id="mmv117">EXTRA<br>54</td>
+                    <td id="mmv118">EXTRA<br>55</td>
+                    <td id="mmv119">EXTRA<br>56</td>
+                    <td id="mmv120">EXTRA<br>57</td>
+                    <td id="mmv121">EXTRA<br>58</td>
+                    <td id="mmv122">EXTRA<br>59</td>
+                    <td id="mmv123">EXTRA<br>60</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab10" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv124">EXTRA<br>61</td>
+                    <td id="mmv125">EXTRA<br>62</td>
+                    <td id="mmv126">EXTRA<br>63</td>
+                    <td id="mmv127">EXTRA<br>64</td>
+                    <td id="mmv128">EXTRA<br>65</td>
+                    <td id="mmv129">EXTRA<br>66</td>
+                    <td id="mmv130">EXTRA<br>67</td>
+                    <td id="mmv131">EXTRA<br>68</td>
+                    <td id="mmv132">EXTRA<br>69</td>
+                    <td id="mmv133">EXTRA<br>70</td>
+                    <td id="mmv134">EXTRA<br>71</td>
+                    <td id="mmv135">EXTRA<br>72</td>
+                    <td id="mmv136">EXTRA<br>73</td>
+                    <td id="mmv137">EXTRA<br>74</td>
+                    <td id="mmv138">EXTRA<br>75</td>
+                    <td id="mmv139">EXTRA<br>76</td>
+                    <td id="mmv140">EXTRA<br>77</td>
+                    <td id="mmv141">EXTRA<br>78</td>
+                    <td id="mmv142">EXTRA<br>79</td>
+                    <td id="mmv143">EXTRA<br>80</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab11" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv144">EXTRA<br>81</td>
+                    <td id="mmv145">EXTRA<br>82</td>
+                    <td id="mmv146">EXTRA<br>83</td>
+                    <td id="mmv147">EXTRA<br>84</td>
+                    <td id="mmv148">EXTRA<br>85</td>
+                    <td id="mmv149">EXTRA<br>86</td>
+                    <td id="mmv150">EXTRA<br>87</td>
+                    <td id="mmv151">EXTRA<br>88</td>
+                    <td id="mmv152">EXTRA<br>89</td>
+                    <td id="mmv153">EXTRA<br>90</td>
+                    <td id="mmv154">EXTRA<br>91</td>
+                    <td id="mmv155">EXTRA<br>92</td>
+                    <td id="mmv156">EXTRA<br>93</td>
+                    <td id="mmv157">EXTRA<br>94</td>
+                    <td id="mmv158">EXTRA<br>95</td>
+                    <td id="mmv159">EXTRA<br>96</td>
+                    <td id="mmv160">EXTRA<br>97</td>
+                    <td id="mmv161">EXTRA<br>98</td>
+                    <td id="mmv162">EXTRA<br>99</td>
+                    <td id="mmv163">EXTRA<br>100</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab12" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv164">EXTRA<br>101</td>
+                    <td id="mmv165">EXTRA<br>102</td>
+                    <td id="mmv166">EXTRA<br>103</td>
+                    <td id="mmv167">EXTRA<br>104</td>
+                    <td id="mmv168">EXTRA<br>105</td>
+                    <td id="mmv169">EXTRA<br>106</td>
+                    <td id="mmv170">EXTRA<br>107</td>
+                    <td id="mmv171">EXTRA<br>108</td>
+                    <td id="mmv172">EXTRA<br>109</td>
+                    <td id="mmv173">EXTRA<br>110</td>
+                    <td id="mmv174">EXTRA<br>111</td>
+                    <td id="mmv175">EXTRA<br>112</td>
+                    <td id="mmv176">EXTRA<br>113</td>
+                    <td id="mmv177">EXTRA<br>114</td>
+                    <td id="mmv178">EXTRA<br>115</td>
+                    <td id="mmv179">EXTRA<br>116</td>
+                    <td id="mmv180">EXTRA<br>117</td>
+                    <td id="mmv181">EXTRA<br>118</td>
+                    <td id="mmv182">EXTRA<br>119</td>
+                    <td id="mmv183">EXTRA<br>120</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab13" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv184">EXTRA<br>121</td>
+                    <td id="mmv185">EXTRA<br>122</td>
+                    <td id="mmv186">EXTRA<br>123</td>
+                    <td id="mmv187">EXTRA<br>124</td>
+                    <td id="mmv188">EXTRA<br>125</td>
+                    <td id="mmv189">EXTRA<br>126</td>
+                    <td id="mmv190">EXTRA<br>127</td>
+                    <td id="mmv191">EXTRA<br>128</td>
+                    <td id="mmv192">EXTRA<br>129</td>
+                    <td id="mmv193">EXTRA<br>130</td>
+                    <td id="mmv194">EXTRA<br>131</td>
+                    <td id="mmv195">EXTRA<br>132</td>
+                    <td id="mmv196">EXTRA<br>133</td>
+                    <td id="mmv197">EXTRA<br>134</td>
+                    <td id="mmv198">EXTRA<br>135</td>
+                    <td id="mmv199">EXTRA<br>136</td>
+                    <td id="mmv200">EXTRA<br>137</td>
+                    <td id="mmv201">EXTRA<br>138</td>
+                    <td id="mmv202">EXTRA<br>139</td>
+                    <td id="mmv203">EXTRA<br>140</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab14" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv204">EXTRA<br>141</td>
+                    <td id="mmv205">EXTRA<br>142</td>
+                    <td id="mmv206">EXTRA<br>143</td>
+                    <td id="mmv207">EXTRA<br>144</td>
+                    <td id="mmv208">EXTRA<br>145</td>
+                    <td id="mmv209">EXTRA<br>146</td>
+                    <td id="mmv210">EXTRA<br>147</td>
+                    <td id="mmv211">EXTRA<br>148</td>
+                    <td id="mmv212">EXTRA<br>149</td>
+                    <td id="mmv213">EXTRA<br>150</td>
+                    <td id="mmv214">EXTRA<br>151</td>
+                    <td id="mmv215">EXTRA<br>152</td>
+                    <td id="mmv216">EXTRA<br>153</td>
+                    <td id="mmv217">EXTRA<br>154</td>
+                    <td id="mmv218">EXTRA<br>155</td>
+                    <td id="mmv219">EXTRA<br>156</td>
+                    <td id="mmv220">EXTRA<br>157</td>
+                    <td id="mmv221">EXTRA<br>158</td>
+                    <td id="mmv222">EXTRA<br>159</td>
+                    <td id="mmv223">EXTRA<br>160</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab15" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv224">EXTRA<br>161</td>
+                    <td id="mmv225">EXTRA<br>162</td>
+                    <td id="mmv226">EXTRA<br>163</td>
+                    <td id="mmv227">EXTRA<br>164</td>
+                    <td id="mmv228">EXTRA<br>165</td>
+                    <td id="mmv229">EXTRA<br>166</td>
+                    <td id="mmv230">EXTRA<br>167</td>
+                    <td id="mmv231">EXTRA<br>168</td>
+                    <td id="mmv232">EXTRA<br>169</td>
+                    <td id="mmv233">EXTRA<br>170</td>
+                    <td id="mmv234">EXTRA<br>171</td>
+                    <td id="mmv235">EXTRA<br>172</td>
+                    <td id="mmv236">EXTRA<br>173</td>
+                    <td id="mmv237">EXTRA<br>174</td>
+                    <td id="mmv238">EXTRA<br>175</td>
+                    <td id="mmv239">EXTRA<br>176</td>
+                    <td id="mmv240">EXTRA<br>177</td>
+                    <td id="mmv241">EXTRA<br>178</td>
+                    <td id="mmv242">EXTRA<br>179</td>
+                    <td id="mmv243">EXTRA<br>180</td>
+                  </tr>
+                </tbody></table>
+            </div>
+		    <div class="TabbedPanelsContent" id="tab16" style="display: none;">
+            	<table>
+                  <tbody><tr>
+                    <td id="mmv244">EXTRA<br>181</td>
+                    <td id="mmv245">EXTRA<br>182</td>
+                    <td id="mmv246">EXTRA<br>183</td>
+                    <td id="mmv247">EXTRA<br>184</td>
+                    <td id="mmv248">EXTRA<br>185</td>
+                    <td id="mmv249">EXTRA<br>186</td>
+                    <td id="mmv250">EXTRA<br>187</td>
+                    <td id="mmv251">EXTRA<br>188</td>
+                    <td id="mmv252">EXTRA<br>189</td>
+                    <td id="mmv253">EXTRA<br>190</td>
+                    <td id="mmv254">EXTRA<br>191</td>
+                    <td id="mmv255">EXTRA<br>192</td>
+                    <td id="mmv236"></td>
+                    <td id="mmv237"></td>
+                    <td id="mmv238"></td>
+                    <td id="mmv239"></td>
+                    <td id="mmv240"></td>
+                    <td id="mmv241"></td>
+                    <td id="mmv242"></td>
+                    <td id="mmv243"></td>
+                  </tr>
+                </tbody></table>
+            </div>
+	      </div>
+      </div></td>    
+      <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td colspan="8">
+        <table>
+            <tbody><tr>
+                <td colspan="8">----------------------------------------------- FOOT SWITCH -----------------------------------------------------</td>
+            </tr>
+            <tr>                            
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="fsw1" name="foot-switch"><label class="bs-label">RHYTHM<br>STOP</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="fsw2" name="foot-switch"><label class="bs-label">ENDING<br>&nbsp;</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="fsw3" name="foot-switch"><label class="bs-label">FILL IN<br>1</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="fsw4" name="foot-switch"><label class="bs-label">FILL IN<br>2</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="fsw5" name="foot-switch"><label class="bs-label">USER<br>FILL IN</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="glide0" name="foot-switch-glide"><label class="bs-label">GLIDE<br>LEAD</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="glide1" name="foot-switch-glide"><label class="bs-label">GLIDE<br>U.ORCH.</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="glide2" name="foot-switch-glide"><label class="bs-label">GLIDE<br>L.ORCH.</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td>&nbsp;</td>
+    <td colspan="3">
+        <table>
+            <tbody><tr>
+                <td colspan="3"><label for="hint_val">Current Edit Value</label></td>
+            </tr>
+            <tr>                            
+                <td>&nbsp;</td>
+                <td><input class="myInput" type="text" name="registration_hint_val" id="registration_hint_val"></td>
+                <td>&nbsp;</td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p0" name="p-registration"><label class="bs-label">Current</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p1" name="p-registration"><label class="bs-label">1</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p2" name="p-registration"><label class="bs-label">2</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p3" name="p-registration"><label class="bs-label">3</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p4" name="p-registration"><label class="bs-label">4</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p5" name="p-registration"><label class="bs-label">5</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p6" name="p-registration"><label class="bs-label">6</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p7" name="p-registration"><label class="bs-label">7</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p8" name="p-registration"><label class="bs-label">8</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="p-save" name="p-registration-save"><label class="bs-label-s">REG.<br>SAVE</label></td>
+	<td>&nbsp;</td>
+    <td>&nbsp;</td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m1" name="mmselect"><label class="bs-label">1</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m2" name="mmselect"><label class="bs-label">2</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m3" name="mmselect"><label class="bs-label">3</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m4" name="mmselect"><label class="bs-label">4</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m5" name="mmselect"><label class="bs-label">5</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m6" name="mmselect"><label class="bs-label">6</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m7" name="mmselect"><label class="bs-label">7</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m8" name="mmselect"><label class="bs-label">8</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m9" name="mmselect"><label class="bs-label">9</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m10" name="mmselect"><label class="bs-label">10</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m11" name="mmselect"><label class="bs-label">11</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m12" name="mmselect"><label class="bs-label">12</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m13" name="mmselect"><label class="bs-label">13</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m14" name="mmselect"><label class="bs-label">14</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m15" name="mmselect"><label class="bs-label">15</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m16" name="mmselect"><label class="bs-label">16</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m17" name="mmselect"><label class="bs-label">17</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m18" name="mmselect"><label class="bs-label">18</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m19" name="mmselect"><label class="bs-label">19</label></td>
+	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="m20" name="mmselect"><label class="bs-label">20</label></td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td colspan="8">PANEL REGISTRATIONS</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="20">MULTI MENU</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>REVERB</td>
+        <td>&nbsp;</td>
+        <td>SPEED</td>
+        <td>F.B.</td>
+        <td>DEPTH</td>
+        <td colspan="2">FLANGER/DELAY</td>
+        <td>SPEED</td>
+        <td>F.B.</td>
+        <td>BALANCE</td>
+        <td>&nbsp;</td>
+        <td colspan="2">TREMOLO</td>
+        <td>TREMOLO<br>
+          SPEED</td>
+        <td colspan="2">SYMPHONIC</td>
+        <td>&nbsp;</td>
+        <td colspan="3">BASS VOICES</td>    <td>&nbsp;</td>
+        <td colspan="4">ORCHESTRAL VOICES</td>
+        <td>&nbsp;</td>
+        <td colspan="3">COMBINATION VOICES</td>
+        <td colspan="3">ORCHESTRAL VOICES</td>
+        <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>MAX</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>
+    <td>MAX</td>
+    <td>MAX</td>
+    <td colspan="2">&nbsp;</td>
+    <td>MAX</td>
+    <td>MAX</td>
+    <td>MAX</td>
+    <td>&nbsp;</td>
+    <td colspan="2">&nbsp;</td>
+    <td>MAX</td>
+    <td colspan="2">&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>        
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>        
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>        
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>        
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td rowspan="2">&nbsp;</td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="5" max="5" step="1" id="reverb-level" name="reverb-level"></td>
+    <td>&nbsp;</td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="50" max="100" step="1" id="flanger-speed" name="flanger-speed"></td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="50" max="100" step="1" id="flanger-feedback" name="flanger-feedback"></td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="50" max="100" step="1" id="flanger-depth" name="flanger-depth"></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="fldel1" name="fla-del"><label class="b-label">UPPER<br>ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="fldel5" name="fla-del"><label class="b-label">LEAD</label></td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="50" max="100" step="1" id="delay-speed" name="delay-speed"></td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="50" max="100" step="1" id="delay-feedback" name="delay-feedback"></td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="50" max="100" step="1" id="delay-balance" name="delay-balance"></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="chorus" name="tremcho">
+      <label class="b-label">CHORUS</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gn-pre-off.png" width="52" height="66" id="voicechtr1" name="tremchov">
+      <label class="b-label">UPPER<br>
+        COMBI</label></td>
+    <td rowspan="2"><input class="mySynth" type="range" min="1" value="3" max="5" step="1" id="tremolo-speed" name="tremolo-speed"></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="celeste" name="symphonic">
+      <label class="b-label">CELESTE</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="voiceclsy1" name="symphonicv">
+      <label class="b-label">UPPER<br>
+        ORCHES.</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="ba3" name="bass"><label class="b-label">CONTRA<br>BASS<br>1</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="ba2" name="bass"><label class="b-label">CONTRA<br>BASS<br>2</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="bass-level" name="bass-level"></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="lorch5" name="l-orchestral"><label class="b-label">STRINGS</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="lorch4" name="l-orchestral"><label class="b-label">BRASS<br>1</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="lorch3" name="l-orchestral"><label class="b-label">BRASS<br>2</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="l-orchestral-level" name="l-orchestral-level"></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gn-pre-off.png" width="52" height="66" id="ucombi3" name="u-combination"><label class="b-label">1</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gn-pre-off.png" width="52" height="66" id="ucombi2" name="u-combination"><label class="b-label">2</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="u-combination-level" name="u-combination-level"></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="uorch3" name="u-orchestral"><label class="b-label">STRINGS</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="uorch2" name="u-orchestral"><label class="b-label">BRASS</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="u-orchestral-level" name="u-orchestral-level"></td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>    
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="fldel0" name="fla-del"><label class="b-label">LOWER<br>ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-pre-off.png" width="52" height="66" id="fldel4" name="fla-del"><label class="b-label">ARPEGG<br>CHORD</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="tremolo" name="tremcho">
+      <label class="b-label">TRE-<br>
+        MOLO</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="voicechtr0" name="tremchov">
+      <label class="b-label">LOWER<br>
+        ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="symphonic" name="symphonic">
+      <label class="b-label">SYMPHO-<br>
+        NIC</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="voiceclsy0" name="symphonicv">
+      <label class="b-label">LOWER<br>
+        ORCHES.</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="ba1" name="bass"><label class="b-label">ELECTRIC<br>BASS</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-usr-off.png" width="52" height="66" id="ba0" name="bass"><label class="b-label">TUBA</label><label class="u-label" id="bass-custom"></label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="lorch2" name="l-orchestral"><label class="b-label">VOCAL</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="lorch1" name="l-orchestral"><label class="b-label">COMBI<br>1</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-usr-off.png" width="52" height="66" id="lorch0" name="l-orchestral"><label class="b-label">COMBI<br>2</label><label class="u-label" id="l-orchestral-custom"></label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gn-pre-off.png" width="52" height="66" id="ucombi1" name="u-combination"><label class="b-label">3</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gn-usr-off.png" width="52" height="66" id="ucombi0" name="u-combination"><label class="b-label">4</label><label class="u-label" id="u-combination-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="uorch1" name="u-orchestral"><label class="b-label">WOOD</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-usr-off.png" width="52" height="66" id="uorch0" name="u-orchestral"><label class="b-label">VOCAL</label><label class="u-label" id="u-orchestral-custom"></label></td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>MIN</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>MIN</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="3">PEDALS</td>
+    <td>&nbsp;</td>
+    <td colspan="4">LOWER KEYBOARD</td>
+    <td>&nbsp;</td>
+    <td colspan="6">UPPER KEYBOARD</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <!--    <td colspan="4">
+        <table>
+            <tr>
+                <td colspan="2" bgcolor="#FF0000">- TRANSPOSITION -</td>
+                <td colspan="2" bgcolor="#FF0000">- PITCH CONTROL -</td>
+            </tr>
+            <tr>
+                <td><input type="image" src="images/b-short-off.png" width="52" height="40" id="1" name="transposition" /><label class="bs-label">UP</label></td>
+                <td><input type="image" src="images/b-short-off.png" width="52" height="40" id="0" name="transposition" /><label class="bs-label">DOWN</label></td>
+                <td><input type="image" src="images/b-short-off.png" width="52" height="40" id="2" name="pitchcontrol" /><label class="bs-label">UP</label></td>
+                <td><input type="image" src="images/b-short-off.png" width="52" height="40" id="3" name="pitchcontrol" /><label class="bs-label">DOWN</label></td>
+            </tr>
+        </table>
+	</td> -->
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="3">
+        <table>
+            <tbody><tr>
+                <td colspan="3">-------- TOUCH VIBRATO --------</td>
+            </tr>
+            <tr>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="touchvib1" name="touch-vibrato"><label class="bs-label">LEAD</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="touchvib0" name="touch-vibrato"><label class="bs-label">L.ORCH.</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="touchvib2" name="touch-vibrato"><label class="bs-label">U.ORCH.</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td colspan="2">
+        <table>
+            <tbody><tr>
+                <td colspan="2">--- TOUCH TONE ---</td>
+            </tr>
+            <tr>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="touchtone0" name="touch-tone"><label class="bs-label">PEDAL<br>(MIDI)</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="touchtone1" name="touch-tone"><label class="bs-label">UPPER &amp;<br>LOWER</label></td>
+                
+            </tr>
+        </tbody></table>
+    </td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="5">
+        <table>
+            <tbody><tr>
+                <td colspan="5">------------------------- PITCH WHEEL ---------------------------</td>
+            </tr>
+            <tr>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wp2" name="pitch-wheel"><label class="bs-label">PITCH<br>LEAD</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wp1" name="pitch-wheel"><label class="bs-label">PITCH<br>U.ORCH.</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wp0" name="pitch-wheel"><label class="bs-label">TEMPO<br>&nbsp;</label></td>
+                <td>&nbsp;</td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wpon" name="pitch-n"><label class="bs-label">PITCH<br>NARROW</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td>&nbsp;</td>
+    <td colspan="6">
+        <table>
+            <tbody><tr>
+                <td colspan="6">----------------------------- MODULATION WHEEL -----------------------------</td>
+            </tr>
+            <tr>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wm3" name="modulation-wheel"><label class="bs-label">VIBRATO<br>LEAD</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wm2" name="modulation-wheel"><label class="bs-label">VIBRATO<br>U.ORCH.</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wm1" name="modulation-wheel"><label class="bs-label">BRILL.<br>LEAD</label></td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wm0" name="modulation-wheel"><label class="bs-label">BRILL.<br>U.ORCH.</label></td>
+                <td>&nbsp;</td>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="wmon" name="modulation-on"><label class="bs-label">MODUL.<br>ON</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>
+    	<table>
+        	<tbody><tr>
+            	<td colspan="2">- SLIDE -</td>
+            </tr>
+            <tr>
+                <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="leadslide" name="lead-slide"><label class="bs-label">LEAD<br>SLIDE</label></td>
+            </tr>
+        </tbody></table>
+	</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td colspan="4">ARPEGGIO VOICES</td>
+    <td>&nbsp;</td>
+    <td>DELAY</td>
+    <td colspan="3">USER VIBRATO</td>
+    <td colspan="3">SUSTAIN</td>
+    <td>&nbsp;</td>
+    <td colspan="3">A.B.C. ON &amp; TYPE</td>
+    <td colspan="2">A.B.C. MEMORY</td>
+    <td>&nbsp;</td>    
+    <td>MANUAL<br>
+      BALANCE</td>
+    <td>&nbsp;</td>    
+    <td colspan="4">ENSEMBLE</td>
+    <td>&nbsp;</td>
+    <td colspan="3">PERCUSSIVE VOICES</td>
+    <td colspan="3">LEAD VOICES</td>
+	<td>&nbsp;</td>
+	</tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>UPPER</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MAX</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-usr-off.png" width="52" height="66" id="arpeg3" name="arp"><label class="b-label">1</label><label class="u-label" id="arp3-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-usr-off.png" width="52" height="66" id="arpeg2" name="arp"><label class="b-label">2</label><label class="u-label" id="arp2-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-usr-off.png" width="52" height="66" id="uarpeg1" name="user-arp"><label class="b-label">USER 1</label><label class="u-label" id="user-arp1-custom"></label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="arp-level" name="arp"></td>
+    <td><p class="r">MAX<br><br></p>
+      <p class="r">MIN</p></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="user-vibrato-delay" name="user-vibrato-delay"></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="uservibratolead" name="user-vibrato">
+      <label class="b-label">LEAD</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="uservibratolowerorchestral" name="user-vibrato">
+      <label class="b-label">LOWER<br>
+        ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="uservibratoupperorchestral" name="user-vibrato">
+      <label class="b-label">UPPER<br>
+        ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="bpedalsustain" name="sustain">
+      <label class="b-label">PEDAL</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="blowersustain" name="sustain">
+      <label class="b-label">LOWER<br>
+        (KNEE)</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="buppersustain" name="sustain">
+      <label class="b-label">UPPER<br>
+        (KNEE)</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="abcon" name="abc-on"><label class="b-label">ON</label></td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="abcmemoryon" name="abc-mem-on"><label class="b-label">MEMORY</label></td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td rowspan="2"><input class="myMixer" type="range" min="0" value="6" max="10" step="1" id="kman-bal" name="kman-bal"></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gn-pre-off.png" width="52" height="66" id="ens6" name="ensemble" data-item="ens-u-combi"><label class="b-label">UPPER<br>COMBI</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="ens4" name="ensemble" data-item="ens-u-orchestra"><label class="b-label">UPPER<br>ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-rd-pre-off.png" width="52" height="66" id="ens0" name="ensemble" data-item="ens-u-percussion"><label class="b-label">UPPER<br>PERCUS.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="ens2" name="ensemble" data-item="ens-u-lead"><label class="b-label">UPPER<br>LEAD</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-rd-pre-off.png" width="52" height="66" id="vperc3" name="percussion"><label class="b-label">PIANO</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-rd-pre-off.png" width="52" height="66" id="vperc2" name="percussion"><label class="b-label">VIBRA-<br>PHONE</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="vpercussion-level" name="percussion-level"></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="leadv3" name="lead"><label class="b-label">FLUTE</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="leadv2" name="lead"><label class="b-label">OBOE</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="lead-level" name="lead-level"></td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-usr-off.png" width="52" height="66" id="arpeg1" name="arp"><label class="b-label">3</label><label class="u-label" id="arp1-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-usr-off.png" width="52" height="66" id="arpeg0" name="arp"><label class="b-label">4</label><label class="u-label" id="arp0-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-br-usr-off.png" width="52" height="66" id="uarpeg2" name="user-arp"><label class="b-label">USER 2</label><label class="u-label" id="user-arp2-custom"></label></td>
+    <td><p class="r">MAX<br><br></p>
+      <p class="r">MIN</p></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="user-vibrato-speed" name="user-vibrato-speed"></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="user-vibrato-depth" name="user-vibrato-depth"></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="u-l-orchestral-vibrato-depth" name="u-l-orchestral-vibrato-depth"></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="u-u-orchestral-vibrato-depth" name="u-u-orchestral-vibrato-depth"></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="s-pedal-sustain-level" name="pedal-sustain-level"></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="s-l-orchestral-sustain-level" name="s-l-orchestral-sustain-level"></td>
+    <td><input class="mySynthsm" type="range" min="1" value="3" max="5" step="1" id="s-u-orchestral-sustain-level" name="s-u-orchestral-sustain-level"></td>
+    <td><p class="l">MAX<br><br></p>
+      <p class="l">MIN</p></td>
+    <td colspan="3">
+    	<table>
+        	<tbody><tr>
+            	<td colspan="3">------------ A.B.C. TYPE ------------</td>
+            </tr>
+            <tr>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="abctype0" name="abc-type"><label class="bs-label">SINGLE<br>FINGER</label></td>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="abctype1" name="abc-type"><label class="bs-label">FINGERED<br>CHORD</label></td>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="abctype2" name="abc-type"><label class="bs-label">CUSTOM<br>A.B.C.</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td colspan="2">
+    	<table>
+        	<tbody><tr>
+            	<td colspan="3">- A.B.C. MEMORY -</td>
+            </tr>
+            <tr>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="abcmemory0" name="abc-memory"><label class="bs-label">LOWER</label></td>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="abcmemory1" name="abc-memory"><label class="bs-label">PEDAL</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-bl-pre-off.png" width="52" height="66" id="ens5" name="ensemble" data-item="ens-l-orchestral"><label class="b-label">LOWER<br>ORCHES.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-rd-pre-off.png" width="52" height="66" id="ens1" name="ensemble" data-item="ens-l-percussion"><label class="b-label">LOWER<br>PERCUS.</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="ens3" name="ensemble" data-item="ens-l-lead"><label class="b-label">LOWER<br>LEAD</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-rd-pre-off.png" width="52" height="66" id="vperc1" name="percussion"><label class="b-label">JAZZ<br>GUITAR</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-rd-usr-off.png" width="52" height="66" id="vperc0" name="percussion"><label class="b-label">GUITAR</label><label class="u-label" id="vpercussion-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-pre-off.png" width="52" height="66" id="leadv1" name="lead"><label class="b-label">TRUM-<br>PET</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-yl-usr-off.png" width="52" height="66" id="leadv0" name="lead"><label class="b-label">TROM-<br>BONE</label><label class="u-label" id="lead-custom"></label></td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="3">&nbsp;</td>
+    <td colspan="3">&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>LOWER</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>SPEED</td>
+    <td colspan="3">VIBRATO DEPTH</td>
+    <td colspan="3">SUSTAIN LEVEL</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="8">&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="6">UPPER/LOWER KEYBOARD</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td colspan="2">KEYBOARD<br>
+      PERCUSSION</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>BALANCE</td>
+    <td>VOLUME</td>
+    <td>TEMPO</td>
+    <td>&nbsp;</td>
+    <td>M.O.C.</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td colspan="3" bgcolor="#FF0000">C.S.P./R.S.P.</td>
+    <td bgcolor="#FF0000">F.M.P.</td>
+    <td>&nbsp;</td>
+    <td colspan="3" bgcolor="#FF0000">RHYTHM</td>
+    <td>&nbsp;</td>
+    <td colspan="5" bgcolor="#FF0000">RHYTHM FILL IN</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>METALS</td>
+    <td>MAX</td>
+    <td>MAX</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="kbperc1" name="kb-percussion"><label class="b-label">LOWER</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm0" name="rhythm"><label class="b-label">MARCH</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm1" name="rhythm"><label class="b-label">WALTZ</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm2" name="rhythm"><label class="b-label">SWING</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm3" name="rhythm"><label class="b-label">SAMBA</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm4" name="rhythm"><label class="b-label">LATIN<br>ROCK</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm5" name="rhythm"><label class="b-label">BOUNCE</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rhythm6" name="rhythm"><label class="b-label">DISCO</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="urhythm1" name="user-rhythm"><label class="b-label">USER<br>1</label></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="0" value="6" max="12" step="1" id="rhythm-bal" name="rhythm-controls"></td>
+    <td rowspan="2"><input class="myMixer" type="range" min="1" value="9" max="17" step="1" id="rhythm-level" name="rhythm-controls"></td>
+    <td rowspan="2"><input class="myAudio" type="range" min="40" value="120" max="240" step="1" id="rhythm-tempo" name="rhythm-controls"></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="smocon" name="smoc-on"><label class="b-label">ON</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="smocknee" name="smoc-knee"><label class="b-label">KNEE</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="csp-rsp0" name="pcontrols-csp-rsp"><label class="b-label">1</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="csp-rsp1" name="pcontrols-csp-rsp"><label class="b-label">2</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="csp-play" name="pcontrols-csp-play"><label class="b-label">C.S.P<br>PLAY</label></td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="fmp-start" name="pcontrols-fmp"><label class="bb-label">START</label></td>
+    <td>&nbsp;</td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="int-end" name="pcontrols-rhythm"><label class="bb-label">INTRO<br>ENDING</label></td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="syn-start" name="pcontrols-rhythm"><label class="bb-label">SYNCHRO<br>START</label></td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="start" name="pcontrols-rhythm"><label class="bb-label">START</label></td>
+    <td>&nbsp;</td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="fill-1" name="pcontrols-rhythm"><label class="bb-label">FILL IN<br>1</label></td>
+    <td>&nbsp;</td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="fill-2" name="pcontrols-rhythm"><label class="bb-label">FILL IN<br>2</label></td>
+    <td>&nbsp;</td>
+    <td rowspan="2"><input type="image" src="./HS 6 Voice Editor_files/b-large-off.png" width="52" height="133" id="fill-user" name="pcontrols-rhythm"><label class="bb-label">FILL IN<br>USER</label></td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="kbperc0" name="kb-percussion"><label class="b-label">PEDAL</label></td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm7" name="rhythm"><label class="b-label">TANGO</label><label class="u-label" id="rhythm7-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm8" name="rhythm"><label class="b-label">BALLAD</label><label class="u-label" id="rhythm8-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm9" name="rhythm"><label class="b-label">BOSSA-<br>NOVA</label><label class="u-label" id="rhythm9-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm10" name="rhythm"><label class="b-label">LATIN</label><label class="u-label" id="rhythm10-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm11" name="rhythm"><label class="b-label">SLOW<br>ROCK</label><label class="u-label" id="rhythm11-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm12" name="rhythm"><label class="b-label">8 BEAT</label><label class="u-label" id="rhythm12-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-usr-off.png" width="52" height="66" id="rhythm13" name="rhythm">
+      <label class="b-label">16 BEAT</label>
+      <label class="u-label" id="rhythm13-custom"></label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="urhythm2" name="user-rhythm"><label class="b-label">USER<br>2</label></td>
+    <td>&nbsp;</td>
+    <td colspan="3">
+    	<table>
+        	<tbody><tr>
+            	<td colspan="3">------------- M.O.C. TYPE -------------</td>
+            </tr>
+            <tr>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="smoctype0" name="smoc-type"><label class="bs-label">1</label></td>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="smoctype1" name="smoc-type"><label class="bs-label">2</label></td>
+            	<td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="smoctype2" name="smoc-type"><label class="bs-label">3</label></td>
+            </tr>
+        </tbody></table>
+    </td>
+    <td>&nbsp;</td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="csp-rsp2" name="pcontrols-csp-rsp"><label class="b-label">3</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="csp-rsp3" name="pcontrols-csp-rsp"><label class="b-label">4</label></td>
+    <td><input type="image" src="./HS 6 Voice Editor_files/b-gr-pre-off.png" width="52" height="66" id="rsp-play" name="pcontrols-rsp-play"><label class="b-label">R.S.P<br>PLAY</label></td>
+
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>BASS</td>
+    <td>MIN</td>
+    <td>MIN</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</tbody></table>
+</div>
+<div id="voiceset" class="container">
+<div id="filterset" class="filter-container" style="display: none">
+    <table>
+      <tbody><tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><label for="dfl_filter">DFL Filter enable</label></td>
+        <td><label for="gain">Gain</label></td>
+        <td><label for="offset">Gain offset</label></td>
+        <td><label for="t0">T0</label></td>
+        <td><label for="t1">T1</label></td>
+        <td><label for="t2">T2</label></td>
+        <td><label for="t3">T3</label></td>
+        <td><label for="t4">T4</label></td>
+        <td><label for="t5">T5</label></td>
+        <td><label for="t6">T6</label></td>
+        <td><label for="t7">T7</label></td>
+        <td><label for="t8">T8</label></td>
+      </tr>
+      <tr>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="dfl_filter" id="dfl_filter">
+            <span class="handle"></span> <span class="led1"></span></label>
+        </div>
+          <!--<input type="checkbox" name="dfl_filter" id="dfl_filter" />--></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="1" max="31" step="1" id="gain" name="gain"></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="1" max="7" step="1" id="offset" name="offset"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t0" name="t0"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t1" name="t1"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t2" name="t2"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t3" name="t3"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t4" name="t4"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t5" name="t5"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t6" name="t6"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t7" name="t7"></td>
+        <td rowspan="4" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="t8" name="t8"></td>
+      </tr>
+      <tr>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="filter_en" id="filter_en">
+            <span class="handle"></span> <span class="led1"></span></label>
+        </div>
+          <!--<input type="checkbox" name="filter_en" id="filter_en" />--></td>
+      </tr>
+      <tr>
+        <td class="cp"><label for="filter_en">Filter enable</label></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="input_shift" name="input_shift"></td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="sd" id="sd">
+            <span class="handle"></span> <span class="led1"></span></label>
+        </div>
+          <!--<input type="checkbox" name="sd" id="sd" />--></td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><label for="sd">S/D</label></td>
+        <td><label for="input_shift2">Input shift</label></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k1" name="k1"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k2" name="k2"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k3" name="k3"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k4" name="k4"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k5" name="k5"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k6" name="k6"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k7" name="k7"></td>
+        <td rowspan="2" class="cl"><input class="mySynth" type="range" min="0" value="1" max="255" step="1" id="k8" name="k8"></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td><label for="k1">K1</label></td>
+        <td><label for="k2">K2</label></td>
+        <td><label for="k3">K3</label></td>
+        <td><label for="k4">K4</label></td>
+        <td><label for="k5">K5</label></td>
+        <td><label for="k6">K6</label></td>
+        <td><label for="k7">K7</label></td>
+        <td><label for="k8">K8</label></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+    </tbody></table>
+  </div>
+  <div id="general" class="container">
+    <table>
+      <tbody><tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="vu-5" name="vu-voice">
+          <label class="bs-label">Custom</label></td>
+        <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="vu-1" name="vu-voice">
+          <label class="bs-label">User 1</label></td>
+        <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="vu-2" name="vu-voice">
+          <label class="bs-label">User 2</label></td>
+        <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="vu-3" name="vu-voice">
+          <label class="bs-label">User 3</label></td>
+        <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="vu-4" name="vu-voice">
+          <label class="bs-label">User 4</label></td>
+        <td><input type="image" src="./HS 6 Voice Editor_files/b-short-off.png" width="52" height="40" id="vu-save" name="vu-voice-save">
+          <label class="bs-label-s">VOICE<br>
+            SAVE</label></td>
+        <td>&nbsp;</td>
+        <td><label for="orig_voice">Original voice</label><input class="myInput" type="text" name="orig_voice" id="orig_voice"></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td><label for="voice_hint_val">Current Edit Value</label>
+          <input class="myInput" type="text" name="voice_hint_val" id="voice_hint_val"></td>
+        <td>&nbsp;</td>
+        <td colspan="3"><input id="gtUsers" type="button" value="Get User Voices"></td>
+        <td>&nbsp;</td>
+        <td colspan="5"><input id="loadVoices" type="file"></td>
+        <td colspan="3"><input id="saveUsers" type="button" value="Save User Voices"></td>
+        <td>&nbsp;</td>
+        <td colspan="3"><input id="saveVoice" type="button" value="Save single Voice"></td>
+        <td colspan="3"><input name="Voicename" type="text" id="voicename" value="Enter voice name"></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td colspan="6">Touch Tone (LFO AM)</td>
+        <td colspan="3">Touch Tone Lead attack</td>
+        <td>&nbsp;</td>
+        <td colspan="6">Touch Vibrato (LFO Vibrato)</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td class="cp"><label for="shiftu">Upper shift</label></td>
+        <td>&nbsp;</td>
+        <td><label for="sy_enable">Symphonic enable</label></td>
+        <td colspan="2">Symphonic mode<br>Celeste/Symphonic</td>
+        <td>&nbsp;</td>
+        <td><label for="slide-level">Slide level</label></td>
+        <td><label for="porta_time">Portamento time</label></td>
+        <td>&nbsp;</td>
+        <td><label for="aft-sense">Aftertouch</label></td>
+        <td><label for="lfo_at_rate">LFO Speed</label></td>
+        <td><label for="lfo_lead_depth">Mod. Depth</label></td>
+        <td colspan="2"><label for="lfo_attack_wave">LFO Attack Wave</label></td>
+        <td><label for="ams-sense">AMS sense</label></td>
+        <td><label for="pms-sense">PMS sense</label></td>
+        <td><label for="at_vib_sense">Att. Vib. sense</label></td>
+        <td><label for="lfo_at_time">LFO Attack time</label></td>
+        <td>&nbsp;</td>
+        <td><label for="lfo_vib_rate">Vibrato Rate</label></td>
+        <td><label for="lfo_vib_depth">Vibrato Depth</label></td>
+        <td><label for="lfo_vib_delay">Vibrato Delay</label></td>
+        <td><label for="vib_pms_sense">Vibrato PMS sense</label></td>
+        <td colspan="2"><label for="lfo_pms_wave">LFO PMS Wave</label></td>
+        <td colspan="2"><input id="showfilter" type="button" value="Show Filter"></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td rowspan="2">&nbsp;</td>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="shiftu" id="shiftu">
+            <span class="handle"></span> <span class="led1"></span></label>
+        </div>
+          <!--<input type="checkbox" name="shiftu" id="shiftu" />
+      <label for="shiftu">Upper shift</label>--></td>
+        <td rowspan="2">&nbsp;</td>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="sy_enable" id="sy_enable">
+            <span class="handle"></span> <span class="led1"></span> </label>
+          </div>
+          <!--<input type="checkbox" name="sy_enable" id="sy_enable" />
+      <label for="sy_enable">Symphonic enable</label>--></td>
+        <td colspan="2" class="cp">
+          <div class="toggle-chk">
+            <input type="checkbox" name="SY-CE" id="SY-CE">
+            <label for="SY-CE" class="toggle-led"></label>
+          </div></td>
+        <td rowspan="2">&nbsp;</td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="0" max="255" step="1" id="slide-level" name="slide-level"></td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="15" max="99" step="1" id="porta_time" name="porta_time"></td>
+        <td rowspan="4">&nbsp;</td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="3" max="15" step="1" id="aft-sense" name="aft-sense"></td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="40" max="255" step="1" id="lfo_at_rate" name="lfo_at_rate"></td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="40" max="127" step="1" id="lfo_lead_depth" name="lfo_lead_depth"></td>
+        <td colspan="2" rowspan="2"><div class="control-box">
+          <div class="text0">Saw</div>
+          <div class="text1">Rec</div>
+          <div class="text2">Tri</div>
+          <div class="text3">Noise</div>
+          <div class="radio-container">
+            <input type="radio" id="awave-0" name="lfo_attack_wave" value="0" checked="">
+            <div class="label">
+              <label for="awave-0">Saw</label>
+            </div>
+            <input type="radio" id="awave-1" name="lfo_attack_wave" value="1">
+            <div class="label">
+              <label for="awave-1">Rec</label>
+            </div>
+            <input type="radio" id="awave-2" name="lfo_attack_wave" value="2">
+            <div class="label">
+              <label for="awave-2">Tri</label>
+            </div>
+            <input type="radio" id="awave-3" name="lfo_attack_wave" value="3">
+            <div class="label">
+              <label for="awave-3">Noise</label>
+            </div>
+            <div class="switch"></div>
+          </div>
+        </div>
+          <!--<input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="lfo_attack_wave" name="lfo_attack_wave" />--></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="1" max="3" step="1" id="ams-sense" name="ams-sense"></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="3" max="7" step="1" id="at_vib_sense" name="at_vib_sense"></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="1" max="3" step="1" id="vib_pms_sense" name="vib_pms_sense"></td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="40" max="255" step="1" id="lfo_at_time" name="lfo_at_time"></td>
+        <td rowspan="2">&nbsp;</td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="40" max="255" step="1" id="lfo_vib_rate" name="lfo_vib_rate"></td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="40" max="127" step="1" id="lfo_vib_depth" name="lfo_vib_depth"></td>
+        <td rowspan="4"><input class="mySynth" type="range" min="0" value="40" max="255" step="1" id="lfo_vib_delay" name="lfo_vib_delay"></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="3" max="7" step="1" id="pms-sense" name="pms-sense"></td>
+        <td colspan="2" rowspan="2"><div class="control-box">
+          <div class="text0">Saw</div>
+          <div class="text1">Rec</div>
+          <div class="text2">Tri</div>
+          <div class="text3">Noise</div>
+          <div class="radio-container">
+            <input type="radio" id="pwave-0" name="lfo_pms_wave" value="0" checked="">
+            <div class="label">
+              <label for="pwave-0">Saw</label>
+              </div>
+            <input type="radio" id="pwave-1" name="lfo_pms_wave" value="1">
+            <div class="label">
+              <label for="pwave-1">Rec</label>
+              </div>
+            <input type="radio" id="pwave-2" name="lfo_pms_wave" value="2">
+            <div class="label">
+              <label for="pwave-2">Tri</label>
+              </div>
+            <input type="radio" id="pwave-3" name="lfo_pms_wave" value="3">
+            <div class="label">
+              <label for="pwave-3">Noise</label>
+              </div>
+            <div class="switch"></div>
+            </div>
+          </div>
+          <!--<input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="osc_pms_wave" name="osc_pms_wave" />--></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="shiftp" id="shiftp">
+            <span class="handle"></span> <span class="led1"></span></label>
+          </div>
+          <!--<input type="checkbox" name="shiftp" id="shiftp" />
+      <label for="shiftp">Pedal shift</label>--></td>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="tg_enable" id="tg_enable">
+            <span class="handle"></span> <span class="led1"></span></label>
+        </div>
+          <!--<input type="checkbox" name="tg_enable" id="tg_enable" />
+      <label for="tg_enable">Tone group enable</label>--></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td rowspan="2">&nbsp;</td>
+        <td class="cp"><label for="shiftp">Pedal shift</label></td>
+        <td rowspan="2">&nbsp;</td>
+        <td class="cp"><label for="tg_enable">Tone grp. enable</label></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="3" max="7" step="1" id="algoritm" name="algoritm"></td>
+        <td rowspan="2" class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="feedback" name="feedback"></td>
+        <td rowspan="2">&nbsp;</td>
+        <td colspan="2">&nbsp;</td>
+        <td colspan="2" class="cp"><div class="toggle-chk">
+          <input type="checkbox" name="pmd-amd" id="pmd-amd">
+          <label for="pmd-amd" class="toggle-led"></label>
+        </div></td>
+        <td rowspan="2">&nbsp;</td>
+        <td rowspan="2">&nbsp;</td>
+        <td rowspan="2">&nbsp;</td>
+        <td colspan="2">&nbsp;</td>
+        <td colspan="9" rowspan="2"><img src="./HS 6 Voice Editor_files/4-op-Chipset2.jpg" width="485" height="55"></td>
+      </tr>
+      <tr>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="osc_sync" id="osc_sync">
+            <span class="handle"></span> <span class="led1"></span></label>
+          </div>
+          <!--<input type="checkbox" name="osc_sync" id="osc_sync" />
+      <label for="osc_sync">OSC Sync</label>--></td>
+        <td class="cp"><div class="toggle-button">
+          <label>
+            <input type="checkbox" name="tg_select" id="tg_select">
+            <span class="handle"></span> <span class="led1"></span></label>
+          </div>
+          <!--<input type="checkbox" name="tg_select" id="tg_select" />
+      <label for="tg_select">Tone group select</label>--></td>
+        <td colspan="2">&nbsp;</td>
+        <td colspan="2" class="cp">AMD/PMD sw</td>
+        <td colspan="2">&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td><label for="osc_sync">OSC Sync</label></td>
+        <td>&nbsp;</td>
+        <td><label for="tg_select">Tone grp. select</label></td>
+        <td><label for="algoritm">Algoritm</label></td>
+        <td><label for="feedback">Feedback (OP4)</label></td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+        <td>&nbsp;</td>
+      </tr>
+    </tbody></table>
+  </div>
+  <div id="op-container" class="container">
+    <table>
+      <tbody><tr>
+        <td><div id="oper-1">
+          <table>
+            <tbody><tr>
+              <td><h2>OP 1</h2></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="olevel1">OSC Level</label></td>
+              <td colspan="2">OSC Mode</td>
+              <td><label for="freqcoarse1">Frequency Coarse</label></td>
+              <td><label for="freqfine1">Frequency Fine</label></td>
+              <td colspan="2"><label for="osc_wave1">OSC Wave</label></td>
+              <td><label for="ams_en1">AMS EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2" class="cl"><input class="myMixer" type="range" min="0" value="10" max="99" step="1" id="olevel1" name="olevel1"></td>
+              <td colspan="2">Ratio/Fixed<br>
+                <br>
+                <div class="toggle-chk">
+                  <input type="checkbox" name="f-r_1" id="f-r_1">
+                  <label for="f-r_1" class="toggle-led"></label>
+                </div></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqcoarse1" name="freqcoarse1"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqfine1" name="freqfine1"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="7" step="1" id="osc_wave1" name="osc_wave"></td>
+              <td rowspan="2"><img src="./HS 6 Voice Editor_files/Wave8.jpg" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave7.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave6.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave5.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave4.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave3.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave2.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave1.jpg" alt="" width="24" height="16"></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="ams_en1" id="ams_en1">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="ams_en" id="ams_en1" /><label for="ams_en1">AMS EN</label>--></td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="freq_offset1" name="freq_offset1"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="freq_fix1" name="freq_fix1"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="teg1" name="teg1"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="freq_offset1">Frequency offset</label></td>
+              <td><label for="freq_fix1">Frequency Fix</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td><label for="teg1">Amp mod sense</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="ks_level1">KS Level</label></td>
+              <td><label for="kstype1">KS Type</label></td>
+              <td colspan="5">EG (inverted values)</td>
+              <td><label for="sus_en1">Sustain EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="ks_level1" name="ks_level1"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" name="kstype1" id="kstype1"></td>
+              <td colspan="5" rowspan="3"><div id="env1">
+                <svg id="op1" width="286" height="170"></svg>
+              </div></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="sus_en1" id="sus_en1">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="sus_en" id="sus_en1" />-->
+              </td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="ks_rate1" name="ks_rate1"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="eg-shift1" name="eg-shift1"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="ks_rate1">KS Rate</label></td>
+              <td><label for="eg-shift1">EG shift</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td id="ar_var1">AR: <span id="ar_val1">0</span></td>
+              <td id="d1_var1">D1: <span id="d1_val1">0</span></td>
+              <td id="d1l_var1">D1L: <span id="d1l_val1">0</span></td>
+              <td id="d2_var1">D2: <span id="d2_val1">0</span></td>
+              <td id="rr_var1">RR: <span id="rr_val1">1</span></td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="tar1">Velocity AR</label></td>
+              <td><label for="velsense1">Velocity Sense</label></td>
+              <td>&nbsp;</td>
+              <td><label for="h_level1">H LEVEL</label></td>
+              <td><label for="harmonic1">HARMONIC</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="tar1" name="tar1"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="velsense1" name="velsense1"></td>
+              <td>&nbsp;</td>
+              <td class="cs"><input class="myMixersm" type="range" min="0" value="0" max="15" step="1" id="h_level1" name="h_level1"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="15" step="1" id="harmonic1" name="harmonic1"></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+            </tbody></table>
+        </div></td>
+        <td><div id="oper-2">
+          <table>
+            <tbody><tr>
+              <td><h2>OP 2</h2></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="olevel2">OSC Level</label></td>
+              <td colspan="2">OSC Mode</td>
+              <td><label for="freqcoarse2">Frequency Coarse</label></td>
+              <td><label for="freqfine2">Frequency Fine</label></td>
+              <td colspan="2"><label for="osc_wave2">OSC Wave</label></td>
+              <td><label for="ams_en2">AMS EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2" class="cl"><input class="myMixer" type="range" min="0" value="10" max="99" step="1" id="olevel2" name="olevel2"></td>
+              <td colspan="2">Ratio/Fixed<br>
+                <br>
+                <div class="toggle-chk">
+                  <input type="checkbox" name="f-r_2" id="f-r_2">
+                  <label for="f-r_2" class="toggle-led"></label>
+                </div></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqcoarse2" name="freqcoarse2"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqfine2" name="freqfine2"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="7" step="1" id="osc_wave2" name="osc_wave"></td>
+              <td rowspan="2"><img src="./HS 6 Voice Editor_files/Wave8.jpg" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave7.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave6.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave5.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave4.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave3.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave2.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave1.jpg" alt="" width="24" height="16"></td>
+              <td><div class="toggle-button">
+                  <label>
+                    <input type="checkbox" name="ams_en2" id="ams_en2">
+                    <span class="handle"></span> <span class="led1"></span></label>
+                  </div>
+                <!--<input type="checkbox" name="ams_en" id="ams_en2" />--></td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="freq_offset2" name="freq_offset2"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="freq_fix2" name="freq_fix2"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="teg2" name="teg2"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="freq_offset2">Frequency offset</label></td>
+              <td><label for="freq_fix2">Frequency Fix</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td><label for="teg2">Amp mod sense</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="ks_level2">KS Level</label></td>
+              <td><label for="kstype2">KS Type</label></td>
+              <td colspan="5">EG (inverted values)</td>
+              <td><label for="sus_en2">Sustain EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="ks_level2" name="ks_level2"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" name="kstype2" id="kstype2"></td>
+              <td colspan="5" rowspan="3"><div id="env2">
+                <svg id="op2" width="286" height="170"></svg>
+              </div></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="sus_en2" id="sus_en2">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="sus_en" id="sus_en2" />-->
+              </td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="ks_rate2" name="ks_rate2"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="eg-shift2" name="eg-shift2"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="ks_rate2">KS Rate</label></td>
+              <td><label for="eg-shift2">EG shift</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td id="ar_var2">AR: <span id="ar_val2">0</span></td>
+              <td id="d1_var2">D1: <span id="d1_val2">0</span></td>
+              <td id="d1l_var2">D1L: <span id="d1l_val2">0</span></td>
+              <td id="d2_var2">D2: <span id="d2_val2">0</span></td>
+              <td id="rr_var2">RR: <span id="rr_val2">1</span></td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="tar2">Velocity AR</label></td>
+              <td><label for="velsense2">Velocity Sense</label></td>
+              <td>&nbsp;</td>
+              <td><label for="h_level2">H LEVEL</label></td>
+              <td><label for="harmonic2">HARMONIC</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="tar2" name="tar2"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="velsense2" name="velsense2"></td>
+              <td>&nbsp;</td>
+              <td class="cs"><input class="myMixersm" type="range" min="0" value="0" max="15" step="1" id="h_level2" name="h_level2"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="15" step="1" id="harmonic2" name="harmonic2"></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+            </tbody></table>
+        </div></td>
+        <td><div id="oper-3">
+          <table>
+            <tbody><tr>
+              <td><h2>OP 3</h2></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="olevel3">OSC Level</label></td>
+              <td colspan="2">OSC Mode</td>
+              <td><label for="freqcoarse3">Frequency Coarse</label></td>
+              <td><label for="freqfine3">Frequency Fine</label></td>
+              <td colspan="2"><label for="osc_wave3">OSC Wave</label></td>
+              <td><label for="ams_en3">AMS EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2" class="cl"><input class="myMixer" type="range" min="0" value="10" max="99" step="1" id="olevel3" name="olevel3"></td>
+              <td colspan="2">Ratio/Fixed<br>
+                <br>
+                <div class="toggle-chk">
+                  <input type="checkbox" name="f-r_3" id="f-r_3">
+                  <label for="f-r_3" class="toggle-led"></label>
+                </div></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqcoarse3" name="freqcoarse3"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqfine3" name="freqfine3"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="7" step="1" id="osc_wave3" name="osc_wave"></td>
+              <td rowspan="2"><img src="./HS 6 Voice Editor_files/Wave8.jpg" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave7.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave6.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave5.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave4.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave3.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave2.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave1.jpg" alt="" width="24" height="16"></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="ams_en3" id="ams_en3">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="ams_en" id="ams_en3" />--></td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="freq_offset3" name="freq_offset3"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="freq_fix3" name="freq_fix3"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="teg3" name="teg3"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="freq_offset3">Frequency offset</label></td>
+              <td><label for="freq_fix3">Frequency Fix</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td><label for="teg3">Amp mod sense</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="ks_level3">KS Level</label></td>
+              <td><label for="kstype3">KS Type</label></td>
+              <td colspan="5">EG (inverted values)</td>
+              <td><label for="sus_en3">Sustain EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="ks_level3" name="ks_level3"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" name="kstype3" id="kstype3"></td>
+              <td colspan="5" rowspan="3"><div id="env3">
+                <svg id="op3" width="286" height="170"></svg>
+              </div></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="sus_en3" id="sus_en3">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="sus_en" id="sus_en3" />-->
+              </td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="ks_rate3" name="ks_rate3"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="eg-shift3" name="eg-shift3"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="ks_rate3">KS Rate</label></td>
+              <td><label for="eg-shift3">EG shift</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td id="ar_var3">&nbsp;</td>
+              <td id="ar_var3">AR: <span id="ar_val3">0</span></td>
+              <td id="d1_var3">D1: <span id="d1_val3">0</span></td>
+              <td id="d1l_var3">D1L: <span id="d1l_val3">0</span></td>
+              <td id="d2_var3">D2: <span id="d2_val3">0</span></td>
+              <td id="rr_var3">RR: <span id="rr_val3">1</span></td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="tar3">Velocity AR</label></td>
+              <td><label for="velsense3">Velocity Sense</label></td>
+              <td>&nbsp;</td>
+              <td><label for="h_level3">H LEVEL</label></td>
+              <td><label for="harmonic3">HARMONIC</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="tar3" name="tar3"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="velsense3" name="velsense3"></td>
+              <td>&nbsp;</td>
+              <td class="cs"><input class="myMixersm" type="range" min="0" value="0" max="15" step="1" id="h_level3" name="h_level3"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="15" step="1" id="harmonic3" name="harmonic3"></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+            </tbody></table>
+        </div></td>
+        <td><div id="oper-4">
+          <table>
+            <tbody><tr>
+              <td><h2>OP 4</h2></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="olevel4">OSC Level</label></td>
+              <td colspan="2">OSC Mode</td>
+              <td><label for="freqcoarse4">Frequency Coarse</label></td>
+              <td><label for="freqfine4">Frequency Fine</label></td>
+              <td colspan="2"><label for="osc_wave4">OSC Wave</label></td>
+              <td><label for="ams_en4">AMS EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2" class="cl"><input class="myMixer" type="range" min="0" value="10" max="99" step="1" id="olevel4" name="olevel4"></td>
+              <td colspan="2">Ratio/Fixed<br>
+                <br>
+                <div class="toggle-chk">
+                  <input type="checkbox" name="f-r_4" id="f-r_4">
+                  <label for="f-r_4" class="toggle-led"></label>
+                </div></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqcoarse4" name="freqcoarse4"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="freqfine4" name="freqfine4"></td>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="7" step="1" id="osc_wave4" name="osc_wave"></td>
+              <td rowspan="2"><img src="./HS 6 Voice Editor_files/Wave8.jpg" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave7.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave6.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave5.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave4.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave3.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave2.jpg" alt="" width="24" height="16"><br>
+              <img src="./HS 6 Voice Editor_files/Wave1.jpg" alt="" width="24" height="16"></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="ams_en4" id="ams_en4">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="ams_en" id="ams_en4" />--></td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="freq_offset4" name="freq_offset4"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="freq_fix4" name="freq_fix4"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="teg4" name="teg4"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="freq_offset4">Frequency offset</label></td>
+              <td><label for="freq_fix4">Frequency Fix</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td><label for="teg4">Amp mod sense</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="ks_level4">KS Level</label></td>
+              <td><label for="kstype4">KS Type</label></td>
+              <td colspan="5">EG (inverted values)</td>
+              <td><label for="sus_en4">Sustain EN</label></td>
+              </tr>
+            <tr>
+              <td rowspan="2"><input class="mySynth" type="range" min="0" value="0" max="15" step="1" id="ks_level4" name="ks_level4"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" name="kstype4" id="kstype4"></td>
+              <td colspan="5" rowspan="3"><div id="env4">
+                <svg id="op4" width="286" height="170"></svg>
+              </div></td>
+              <td><div class="toggle-button">
+                <label>
+                  <input type="checkbox" name="sus_en4" id="sus_en4">
+                  <span class="handle"></span> <span class="led1"></span></label>
+                </div>
+                <!--<input type="checkbox" name="sus_en" id="sus_en4" />-->
+              </td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="ks_rate4" name="ks_rate4"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="eg-shift4" name="eg-shift4"></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td><label for="ks_rate4">KS Rate</label></td>
+              <td><label for="eg-shift4">EG shift</label></td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td id="ar_var4">&nbsp;</td>
+              <td id="ar_var4">AR: <span id="ar_val4">0</span></td>
+              <td id="d1_var4">D1: <span id="d1_val4">0</span></td>
+              <td id="d1l_var4">D1L: <span id="d1l_val4">0</span></td>
+              <td id="d2_var4">D2: <span id="d2_val4">0</span></td>
+              <td id="rr_var4">RR: <span id="rr_val4">1</span></td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td><label for="tar4">Velocity AR</label></td>
+              <td><label for="velsense4">Velocity Sense</label></td>
+              <td>&nbsp;</td>
+              <td><label for="h_level4">H LEVEL</label></td>
+              <td><label for="harmonic4">HARMONIC</label></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="3" step="1" id="tar4" name="tar4"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="7" step="1" id="velsense4" name="velsense4"></td>
+              <td>&nbsp;</td>
+              <td class="cs"><input class="myMixersm" type="range" min="0" value="0" max="15" step="1" id="h_level4" name="h_level4"></td>
+              <td class="cs"><input class="mySynthsm" type="range" min="0" value="0" max="15" step="1" id="harmonic4" name="harmonic4"></td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+            </tbody></table>
+        </div></td>
+      </tr>
+    </tbody></table>
+  </div>
+</div>
+<script type="text/javascript">
+var TabbedPanels1 = new Spry.Widget.TabbedPanels("TabbedPanels1");
+</script>
+
+
+
+</body></html>
